@@ -7,7 +7,7 @@
 | App version | `1.0.1` |
 | Android build number | `2` |
 | `pubspec.yaml` version | `1.0.1+2` |
-| Source commit | Recorded in the candidate section after the local source commit. |
+| Source commit | `a72062b` (`feat: add Week 14 deployment monitoring candidate`) |
 | Android App Bundle | No AAB was produced by local verification. The CI workflow is configured to create `build/app/outputs/bundle/release/app-release.aab`. |
 | Signing | Inherited debug signing; lab candidate only, not a Play-ready signed release. |
 
