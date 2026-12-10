@@ -100,4 +100,4 @@ The AI review record shows the redacted prompt, the hypotheses checked against s
 - [Android Network Security Configuration](https://developer.android.com/privacy-and-security/security-config)
 - [Indonesia Law No. 27 of 2022 on Personal Data Protection](https://peraturan.bpk.go.id/Details/229798/uu-no-27-tahun-2022)
 - [MobSF project](https://github.com/MobSF/Mobile-Security-Framework-MobSF) (optional; not run for this review)
-- [OSV Scanner](https://github.com/google/osv-scanner) (configured in CI; no scan result is claimed until the workflow runs)
+- [OSV Scanner](https://github.com/google/osv-scanner) (ran successfully in the Week 15 workflow on 2026-12-10)
