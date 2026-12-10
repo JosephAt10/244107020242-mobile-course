@@ -24,6 +24,7 @@ Reviewed the Week 14 Flutter source, dependency manifest/lockfile, Android manif
 - Android XML: both manifest and network security configuration parse successfully; `allowBackup=false`, `usesCleartextTraffic=false`, system trust anchors only.
 - Git ignore: verified with `git check-ignore`; `.env`, `.env.local`, `android/key.properties`, and `android/app/upload.jks` are excluded.
 - Dependency review: inspect `flutter pub deps --style=compact`, `flutter pub outdated`, and OSV workflow results. An advisory scan is not proof that dependencies are safe.
+- GitHub Actions: `.github/workflows/week15-security.yml` ran on commit `f4371ef` and completed successfully on 2026-12-10; both `flutter-checks` and `dependency-scan` passed.
 - Device/network verification, release build and MobSF: not run in this review. No distribution evidence is claimed.
 
 ## Finding prioritization and impact
@@ -33,8 +34,3 @@ SEC-003 and SEC-004 were fixed first because a debug signing key or committed lo
 ## AI-assisted review record
 
 See [`ai-review.md`](ai-review.md) for the redacted prompt, hypotheses, manual source verification, rejected suggestion, and final decisions. No token, user content, private URL, or real credential was provided to AI.
-
-
-
-
-- GitHub Actions: `.github/workflows/week15-security.yml` is configured for Flutter checks and OSV scanning; this local review did not push a commit or produce a GitHub Actions run.

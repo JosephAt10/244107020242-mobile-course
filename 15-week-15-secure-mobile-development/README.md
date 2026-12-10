@@ -40,7 +40,55 @@ Dependency findings must be reviewed against package provenance, maintenance, li
 
 ## Evidence screenshots
 
-The `screenshots/` folder is reserved for redacted, genuine evidence captured by the student. Do not include API keys, note contents, email addresses, or personal device identifiers.
+The images below were captured from the actual project files, terminal output, and GitHub Actions run. No check result was fabricated, and the images contain no API keys, credentials, note contents, personal data, or device identifiers.
+
+### 1. Project structure
+
+VS Code Explorer with the Week 15 folder, `docs/` files, tests, and `screenshots/` folder.
+
+![VS Code Explorer showing the Week 15 project structure](screenshots/01-project-tree.png)
+
+### 2. Threat model
+
+The threat model table lists assets, threat actors and misuse, attack paths, existing controls, and initial risk.
+
+![Threat model table with assets, threats, controls, and initial risks](screenshots/02-threat-model.png)
+
+### 3. Security review
+
+The security review records findings, evidence, impact, mitigations, and verification status.
+
+![Security review findings table with impact, mitigations, and status](screenshots/03-security-review.png)
+
+### 4. Residual risk register
+
+The register records accepted residual risks and the reasons and review triggers for each decision.
+
+![Residual risk register with accepted risks and justifications](screenshots/04-risk-register.png)
+
+### 5. Code evidence
+
+Android backup and cleartext settings, the HTTPS endpoint policy, the release signing change, and the secret ignore rules.
+
+![Code evidence for Android networking, HTTPS policy, release signing, and .gitignore](screenshots/05-code-evidence.png)
+
+### 6. Local Flutter verification
+
+Formatting, analysis, and the full test suite completed with exit code 0; all 27 tests passed.
+
+![Terminal showing successful Flutter format, analyze, and test checks](screenshots/06-terminal-checks.png)
+
+### 7. GitHub Actions
+
+The Week 15 workflow reports the Flutter checks and the OSV dependency scan.
+
+![GitHub Actions results for the Week 15 Flutter checks and OSV scan](screenshots/07-github-actions.png)
+
+### 8. AI review record
+
+The AI review record shows the redacted prompt, the hypotheses checked against source, and the decision to reject certificate pinning for third-party services.
+
+![AI security review record with verification notes and rejected certificate pinning](screenshots/08-ai-review.png)
 
 ## References
 
