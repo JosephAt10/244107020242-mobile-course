@@ -1,0 +1,50 @@
+name: Week 15 Secure Mobile Checks
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '15-week-15-secure-mobile-development/**'
+      - '.github/workflows/week15-security.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - '15-week-15-secure-mobile-development/**'
+      - '.github/workflows/week15-security.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flutter-checks:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: 15-week-15-secure-mobile-development
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.47.2'
+          cache: true
+      - run: flutter --version
+      - run: flutter pub get
+      - run: dart format --output=none --set-exit-if-changed .
+      - run: flutter analyze --fatal-infos
+      - run: flutter test
+
+  dependency-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.24.x'
+      - name: Scan checked-in dependency manifests and lockfiles
+        run: go run github.com/google/osv-scanner/v2/cmd/osv-scanner@v2.7.1 scan source -r 15-week-15-secure-mobile-development
